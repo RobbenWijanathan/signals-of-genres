@@ -53,3 +53,41 @@ Feature rankings use descriptive eta-squared, not classification accuracy.
 After reviewing the plots, the next stage is a baseline classifier: train using
 the training split, choose settings using validation, and reserve test for the
 final evaluation.
+
+## Signal–genre study and poster
+
+The completed study is in `outputs/genre_study/report.md`. It includes artist-aware
+statistical comparisons, effect sizes, corrected significance tests, model
+evaluation, permutation feature importance, sensitivity checks and limitations.
+Open `notebooks/02_genre_study_results.ipynb` to browse the saved results and charts.
+
+Presentation assets:
+
+- `outputs/genre_study/signals_of_genres_poster_A2.pdf`: printable A2 landscape poster.
+- `outputs/genre_study/signals_of_genres_poster_A2.png`: high-resolution preview.
+- `outputs/genre_study/figures/`: seven charts, each in PNG and editable SVG formats.
+- `outputs/genre_study/poster_copy.md`: concise quantitative observations.
+
+To reproduce the analysis from the project root:
+
+```powershell
+python -m pip install -r requirements-study.txt
+python src/analyze_genres.py
+python src/render_genre_study.py
+```
+
+The analysis also requires `dataset/fma_metadata/tracks.csv` to verify artist
+separation and calculate uncertainty. Artist metadata is never a model input.
+The 41 signal-derived features are the only predictors. The selected model,
+ordered feature names and labels are saved in
+`outputs/genre_study/genre_classifier.joblib`. Exact runtime versions and the
+feature input hash are recorded in `outputs/genre_study/results.json`.
+
+Eight fixed candidates were compared using validation macro F1, followed by
+one final test evaluation of the selected model. It remains fitted on training
+only, allowing its validation explanations to refer to the same fitted model.
+The test set has now been evaluated; further development should use
+training/validation, without optimizing against this test result.
+
+To change chart styling only, rerun `python src/render_genre_study.py`; it reads
+saved results without fitting models. Reruns overwrite the study's outputs.

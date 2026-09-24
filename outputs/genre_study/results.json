@@ -1,0 +1,184 @@
+{
+  "seed": 42,
+  "bootstrap_repeats": 1000,
+  "permutation_repeats": 12,
+  "labels": [
+    "Electronic",
+    "Experimental",
+    "Folk",
+    "Hip-Hop",
+    "Instrumental",
+    "International",
+    "Pop",
+    "Rock"
+  ],
+  "feature_columns": [
+    "tempo",
+    "rms_mean",
+    "rms_std",
+    "zcr_mean",
+    "zcr_std",
+    "centroid_mean",
+    "centroid_std",
+    "bandwidth_mean",
+    "bandwidth_std",
+    "rolloff_mean",
+    "rolloff_std",
+    "flatness_mean",
+    "flatness_std",
+    "chroma_mean",
+    "chroma_std",
+    "mfcc_1_mean",
+    "mfcc_1_std",
+    "mfcc_2_mean",
+    "mfcc_2_std",
+    "mfcc_3_mean",
+    "mfcc_3_std",
+    "mfcc_4_mean",
+    "mfcc_4_std",
+    "mfcc_5_mean",
+    "mfcc_5_std",
+    "mfcc_6_mean",
+    "mfcc_6_std",
+    "mfcc_7_mean",
+    "mfcc_7_std",
+    "mfcc_8_mean",
+    "mfcc_8_std",
+    "mfcc_9_mean",
+    "mfcc_9_std",
+    "mfcc_10_mean",
+    "mfcc_10_std",
+    "mfcc_11_mean",
+    "mfcc_11_std",
+    "mfcc_12_mean",
+    "mfcc_12_std",
+    "mfcc_13_mean",
+    "mfcc_13_std"
+  ],
+  "quality": {
+    "rows": 7994,
+    "features": 41,
+    "failures": 6,
+    "split_counts": {
+      "training": 6394,
+      "validation": 800,
+      "test": 800
+    },
+    "artists_by_split": {
+      "test": 202,
+      "training": 1886,
+      "validation": 219
+    },
+    "artists_crossing_splits": 0,
+    "vectors_crossing_splits": 0,
+    "duplicate_vector_excess_by_split": {
+      "test": 3,
+      "training": 9,
+      "validation": 0
+    },
+    "silent_tracks": [
+      {
+        "track_id": 107535,
+        "genre": "Instrumental",
+        "split": "training"
+      }
+    ],
+    "conflicting_label_vector_groups": 1
+  },
+  "eda": {
+    "independent_artists": 1886,
+    "independent_counts": {
+      "Experimental": 373,
+      "Rock": 355,
+      "Electronic": 276,
+      "Pop": 226,
+      "Folk": 210,
+      "International": 201,
+      "Hip-Hop": 157,
+      "Instrumental": 88
+    },
+    "significant_features_bh_005": 41,
+    "top_eta_full": {
+      "bandwidth_mean": 0.2518201650395601,
+      "rolloff_mean": 0.24087605977089535,
+      "chroma_mean": 0.24008888580554147,
+      "centroid_std": 0.23629903807287592,
+      "mfcc_1_mean": 0.235918246645349
+    },
+    "top_eta_clean": {
+      "bandwidth_mean": 0.2511125131796573,
+      "rolloff_mean": 0.24038294711994687,
+      "chroma_mean": 0.23998058368346575,
+      "centroid_std": 0.23711971559364609,
+      "mfcc_1_mean": 0.2364069237131697
+    },
+    "clean_training_rows": 6384
+  },
+  "model": {
+    "selected_model": "Extra Trees",
+    "validation": {
+      "model": "Extra Trees",
+      "accuracy": 0.5125,
+      "macro_f1": 0.4997552698100691,
+      "fit_seconds": 5.353812099999914
+    },
+    "test": {
+      "accuracy": 0.4225,
+      "macro_f1": 0.42030673121926754
+    },
+    "test_ci95_artist_bootstrap": {
+      "accuracy": [
+        0.3427290616055608,
+        0.5079445755430507
+      ],
+      "macro_f1": [
+        0.33419415181861284,
+        0.4543093863921949
+      ]
+    },
+    "test_n": 800,
+    "test_artists": 202,
+    "correct": 338,
+    "test_deduplicated": {
+      "n": 797,
+      "accuracy": 0.424090338770389,
+      "macro_f1": 0.42150338868998805
+    },
+    "validation_clean_training_sensitivity": {
+      "clean_training_rows": 6384,
+      "accuracy": 0.50125,
+      "macro_f1": 0.48923025516233143
+    },
+    "refit_on_validation": false,
+    "candidates": 8,
+    "settings": {
+      "bootstrap": "False",
+      "ccp_alpha": "0.0",
+      "class_weight": "None",
+      "criterion": "'gini'",
+      "max_depth": "None",
+      "max_features": "0.8",
+      "max_leaf_nodes": "None",
+      "max_samples": "None",
+      "min_impurity_decrease": "0.0",
+      "min_samples_leaf": "2",
+      "min_samples_split": "2",
+      "min_weight_fraction_leaf": "0.0",
+      "monotonic_cst": "None",
+      "n_estimators": "300",
+      "n_jobs": "2",
+      "oob_score": "False",
+      "random_state": "42",
+      "verbose": "0",
+      "warm_start": "False"
+    }
+  },
+  "input_sha256": "b92c0a0ae49bae648769340d4b441f9f8ce0797cd1c66c92bf781aae263180fa",
+  "versions": {
+    "python": "3.14.5",
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0"
+  }
+}

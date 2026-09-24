@@ -1,0 +1,5 @@
+feature_set,features,accuracy,macro_f1
+Tempo only,1,0.145,0.07359850813939767
+MFCCs only,26,0.46375,0.44674540761461634
+Non-MFCC signals,15,0.3925,0.3747078991800289
+All signals,41,0.44,0.4255336840853014
