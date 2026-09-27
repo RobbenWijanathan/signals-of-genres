@@ -249,12 +249,13 @@
           \end{inriastartblock}
 
           \begin{inriablock}{What went into the study?}
-            We used 30-second clips from \textbf{FMA Small}. Feature extraction
+            We used 30-second clips from \textbf{FMA Small}\textsuperscript{[1]}.
+            Feature extraction
             succeeded for \textbf{7,994 tracks}; six unreadable files were logged.
             \begin{itemize}
               \item 6,394 tracks for training
-              \item 800 tracks for choosing the model
-              \item 800 untouched tracks for the final test
+              \item 800 validation tracks for model selection
+              \item 800 held-out tracks for final evaluation
             \end{itemize}
             Artists do not cross these splits, so the final test uses music by
             artists the model has never seen.
@@ -295,11 +296,12 @@
           \end{plainblock}
 
           \begin{inriablock}{Did the result hold up?}
-            Removing the silent clip and excess repeated training rows gave
-            50.13\% validation accuracy and 0.489 macro F1. Removing exact test
-            repeats left 797 tracks and gave 42.41\% accuracy and 0.422 macro F1.
-            A clean rerun reproduced the model choice, main scores, intervals,
-            and leading patterns.
+            \textbf{Cleaned-training validation rerun:} removing the silent clip
+            and excess repeated training rows left 6,384 rows, with 50.13\%
+            accuracy and 0.489 macro F1.\\[0.35ex]
+            \textbf{Deduplicated-test sensitivity check:} removing exact repeats
+            left 797 held-out tracks, with 42.41\% accuracy and 0.422 macro F1.
+            The model choice and leading patterns remained unchanged.
           \end{inriablock}
 
         \end{column}
@@ -336,30 +338,32 @@
           \begin{inriablock}{Teaching a model to guess}
             We compared eight options: a majority baseline, three logistic
             regression settings, two RBF SVM settings, Extra Trees, and
-            histogram gradient boosting. The best validation score came from
-            \textbf{Extra Trees}: macro F1 $=0.500$, just ahead of RBF SVM
-            ($0.498$). It used 300 trees, minimum leaf size 2, and random seed 42.
+            histogram gradient boosting. On the \textbf{original 800-track
+            validation set}, Extra Trees reached 51.25\% accuracy and
+            macro F1 $=0.500$, just ahead of RBF SVM ($0.498$ macro F1).
+            It used 300 trees, minimum leaf size 2, and random seed 42.
           \end{inriablock}
 
           \begin{plainblock}{}
             \centering
             \studyfigure{04_validation_models.png}{Validation comparison of eight models.}
             \vspace{-0.5ex}
-            \small\textbf{Figure 2.} Each genre counts equally in validation
-            macro F1. The leading models are very close.
+            \small\textbf{Figure 2.} Original 800-track validation results.
+            Each genre counts equally in macro F1; the leading models are very close.
           \end{plainblock}
 
           \begin{inriablock}{The final test: new artists}
-            The chosen model was evaluated once on 800 tracks, 100 per genre.
+            The chosen model was evaluated once on the \textbf{original held-out
+            test set}: 800 tracks, 100 per genre.
             \begin{takeaway}
               \centering
               {\Huge\textbf{42.25\%}}\\[-0.2em]
-              correctly classified --- 338 of 800 tracks
+              original test accuracy --- 338 of 800 tracks
             \end{takeaway}
-            Test macro F1 was \textbf{0.420}. Random guessing would average
-            12.5\% accuracy on these balanced classes. The artist-bootstrap
-            95\% interval is 34.3\%--50.8\% for accuracy and 0.334--0.454
-            for macro F1.
+            Original test macro F1 was \textbf{0.420}. Random guessing would
+            average 12.5\% accuracy on these balanced classes. The artist-bootstrap
+            95\% interval was 34.3\%--50.8\% for accuracy and 0.334--0.454
+            for macro F1. The deduplicated sensitivity result is reported at left.
           \end{inriablock}
 
           \begin{plainblock}{}
@@ -379,9 +383,9 @@
             \centering
             \studyfigure{05_test_confusion.png}{Row-normalized held-out confusion matrix.}
             \vspace{-0.5ex}
-            \small\textbf{Figure 3.} Hip-Hop is recognized most often (67\%).
-            Experimental (19\%) and Folk (25\%) are hardest. Instrumental is
-            mistaken for Folk in 31 of 100 cases.
+            \small\textbf{Figure 3.} Original held-out test results. Hip-Hop is
+            recognized most often (67\%); Experimental (19\%) and Folk (25\%)
+            are hardest. Instrumental is mistaken for Folk in 31 of 100 cases.
           \end{plainblock}
 
           \begin{inriablock}{Which sound clues helped most?}
@@ -415,19 +419,26 @@
           \end{plainblock}
 
           \begin{inriafinalblock}{What should we take away?}
+            \begin{center}
+              {\Large\bfseries\textcolor{inria-2024-framboise}{%
+                Genre signal features differ measurably, but substantial overlap
+                makes classification difficult.}\par}
+            \end{center}
             \begin{itemize}
-              \item Genres leave measurable clues in brightness, spectral
-                shape, pitch colour, energy, and texture.
-              \item Those clues overlap. Sound summaries alone classified
-                about \textbf{4 in 10} new tracks correctly.
-              \item Future work can add time-based rhythm and song-structure
-                features, while keeping artists separate in evaluation.
-              \item Experimental and Folk deserve a closer look because
-                this model found them hardest to separate.
+              \item \textbf{Measurable differences:} brightness, spectral shape,
+                pitch colour, energy, and texture vary across genres.
+              \item \textbf{Substantial overlap:} signal summaries classified
+                only about \textbf{4 in 10} new tracks correctly.
+              \item \textbf{Next step:} add rhythm and song-structure features
+                while keeping artists separate during evaluation.
+              \item \textbf{Hardest genres:} Experimental and Folk need closer study.
             \end{itemize}
             \begin{callout}
-              Genre is more than a waveform. These patterns are useful,
-              but they are not universal rules about music.
+              \centering
+              {\LARGE\bfseries Genre is more than a waveform.\par}
+              \vspace{0.25ex}
+              Signal patterns are useful evidence, but they are not universal
+              rules about music.
             \end{callout}
           \end{inriafinalblock}
 
@@ -450,6 +461,10 @@
                 \small Scan to open the repository
               \end{column}
             \end{columns}
+            \vspace{0.35ex}
+            {\footnotesize\textbf{[1]} Defferrard et al.,
+              \emph{FMA: A Dataset for Music Analysis}, ISMIR 2017.
+              Full references are available in the GitHub repository.}
           \end{inriablock}
 
         \end{column}
