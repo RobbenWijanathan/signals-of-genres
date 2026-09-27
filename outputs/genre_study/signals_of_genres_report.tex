@@ -127,11 +127,11 @@
 \newcommand{\studyfigure}[2]{%
   \IfFileExists{figures/#1}{%
     \par\noindent\makebox[\linewidth][c]{%
-      \includegraphics[width=0.96\linewidth,height=0.2\textheight,keepaspectratio]{figures/#1}}\par%
+      \includegraphics[width=1\linewidth,height=0.2\textheight,keepaspectratio]{figures/#1}}\par%
   }{%
     \IfFileExists{outputs/genre_study/figures/#1}{%
       \par\noindent\makebox[\linewidth][c]{%
-        \includegraphics[width=0.96\linewidth,height=0.13\textheight,keepaspectratio]{outputs/genre_study/figures/#1}}\par%
+        \includegraphics[width=1\linewidth,height=0.2\textheight,keepaspectratio]{outputs/genre_study/figures/#1}}\par%
     }{%
       \begin{tcolorbox}[colback=black!3,colframe=black!25]
         \centering\textbf{Missing figure:} \texttt{#1}\\#2
@@ -176,7 +176,7 @@
 
 % Balanced header: institution at left, centered title, QR placeholder at right.
 \setbeamertemplate{headline}{%
-  \vspace*{0.002\paperheight}%
+  \vspace*{0.005\paperheight}%
   \hbox to \paperwidth{%
     \hspace*{0.02\paperwidth}%
     \begin{minipage}[c][0.065\paperheight][c]{0.18\paperwidth}
@@ -192,6 +192,14 @@
       {\Huge\bfseries\inserttitle\par}
       \vspace{0.4ex}
       {\large\insertauthor\enspace\textbar\enspace Binus University\par}
+        \vspace{0.25ex}
+        {\normalsize
+          \url{https://robn-work.vercel.app/}
+          \enspace\textbar\enspace
+          \href{mailto:robben.wijanathan@binus.ac.id}
+               {robben.wijanathan@binus.ac.id}
+          \par
+        }
     \end{minipage}%
     \begin{minipage}[c][0.065\paperheight][c]{0.18\paperwidth}
       \raggedleft
@@ -366,14 +374,26 @@
             for macro F1. The deduplicated sensitivity result is reported at left.
           \end{inriablock}
 
-          \begin{plainblock}{}
-            \centering
-            {\large\bfseries\textcolor{inria-2024-gris-bleu}{A signal in motion}}\par
-            \vspace{0.5ex}
-            \decorativewaveform
-            \vspace{-0.4ex}
-            \small Illustrative waveform: amplitude changing over time.
-          \end{plainblock}
+          \begin{inriablock}{GitHub Repo \& Appendixes}
+            \begin{columns}[T,onlytextwidth]
+              \begin{column}{0.70\linewidth}
+                \begin{itemize}
+                  \item \href{\repositoryurl}{\textbf{Project repository}}
+                  \item \href{\repositoryurl/blob/main/outputs/genre_study/report.md}
+                    {Full analysis and limitations}
+                  \item \href{\repositoryurl/tree/main/outputs/genre_study}
+                    {Figures, tables, and model results}
+                  \item \href{\repositoryurl/tree/main/src}
+                    {Feature extraction and analysis scripts}
+                \end{itemize}
+              \end{column}
+              \begin{column}{0.27\linewidth}
+                \centering
+                \repositoryqr\\[0.5ex]
+                \small Scan to open the repository
+              \end{column}
+            \end{columns}
+          \end{inriablock}
 
         \end{column}
 
@@ -435,37 +455,10 @@
             \end{itemize}
             \begin{callout}
               \centering
-              {\LARGE\bfseries Genre is more than a waveform.\par}
+              {\LARGE\bfseries Genre is more than\\just a waveform.\par}
               \vspace{0.25ex}
-              Signal patterns are useful evidence, but they are not universal
-              rules about music.
             \end{callout}
           \end{inriafinalblock}
-
-          \begin{inriablock}{GitHub Repo \& Appendixes}
-            \begin{columns}[T,onlytextwidth]
-              \begin{column}{0.70\linewidth}
-                \begin{itemize}
-                  \item \href{\repositoryurl}{\textbf{Project repository}}
-                  \item \href{\repositoryurl/blob/main/outputs/genre_study/report.md}
-                    {Full analysis and limitations}
-                  \item \href{\repositoryurl/tree/main/outputs/genre_study}
-                    {Figures, tables, and model results}
-                  \item \href{\repositoryurl/tree/main/src}
-                    {Feature extraction and analysis scripts}
-                \end{itemize}
-              \end{column}
-              \begin{column}{0.27\linewidth}
-                \centering
-                \repositoryqr\\[0.5ex]
-                \small Scan to open the repository
-              \end{column}
-            \end{columns}
-            \vspace{0.35ex}
-            {\footnotesize\textbf{[1]} Defferrard et al.,
-              \emph{FMA: A Dataset for Music Analysis}, ISMIR 2017.
-              Full references are available in the GitHub repository.}
-          \end{inriablock}
 
         \end{column}
       \end{columns}
