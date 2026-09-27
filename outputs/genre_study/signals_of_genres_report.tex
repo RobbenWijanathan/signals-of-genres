@@ -1,0 +1,461 @@
+% =====================================================================
+% Signals of Genres - completed A0 report/poster
+%
+% This file preserves the supplied Inria poster structure while replacing
+% template material with the verified methods and results of this project.
+% Put it beside the figures/ directory in outputs/genre_study/.
+% Compile with XeLaTeX. When the Inria theme and fonts are installed, they
+% are used; portable fallbacks are provided for a standalone compilation.
+% =====================================================================
+\documentclass[final,svgnames,english]{beamer}
+\usepackage[english]{babel}
+\usepackage[orientation=portrait,size=a0,scale=1.4]{beamerposter}
+
+\usepackage{amsmath}
+\usepackage{mathspec}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{hyperref}
+\usepackage{tikz}
+
+\newcommand{\repositoryurl}{https://github.com/RobbenWijanathan/signals-of-genres}
+\IfFileExists{qrcode.sty}{%
+  \usepackage{qrcode}
+  \newcommand{\repositoryqr}{%
+    \qrcode[height=5.8cm]{https://github.com/RobbenWijanathan/signals-of-genres}}
+}{%
+  \newcommand{\repositoryqr}{%
+    \fcolorbox{black!40}{white}{%
+      \parbox[c][5.8cm][c]{5.8cm}{\centering\bfseries QR CODE\\[0.4ex]
+        \normalfont\small GitHub repository}}}
+}
+
+% ---------------------------------------------------------------------
+% Theme and font setup. The fallback keeps this source self-contained.
+% ---------------------------------------------------------------------
+\IfFileExists{beamerthemeInriaPoster.sty}{%
+  \usetheme{InriaPoster}
+}{%
+  \usetheme{default}
+  \definecolor{inria-2024-rouge}{HTML}{E54B4B}
+  \definecolor{inria-2024-vert-tendre}{HTML}{4FAF9F}
+  \definecolor{inria-2024-gris-bleu}{HTML}{6F8998}
+  \definecolor{inria-2024-framboise}{HTML}{B0446E}
+  \definecolor{inria-2024-violet}{HTML}{63589F}
+  \definecolor{inria-rouge}{HTML}{E54B4B}
+  \setbeamercolor{normal text}{fg=black,bg=white}
+  \setbeamercolor{headline}{fg=white,bg=black!88}
+  \setbeamercolor{block title}{fg=white,bg=black!82}
+  \setbeamercolor{block body}{fg=black,bg=black!2}
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{headline}{%
+    \begin{beamercolorbox}[wd=\paperwidth,sep=2.5ex,center]{headline}
+      {\Huge\bfseries\inserttitle\par}
+      \vspace{0.5ex}{\Large\insertauthor\quad--\quad\insertinstitute}
+    \end{beamercolorbox}}
+  \newtcolorbox{inriablock}[1]{enhanced,breakable,title={#1},
+    colback=black!2,colframe=black!80,boxrule=0.6pt,
+    left=11pt,right=11pt,top=9pt,bottom=9pt,
+    before skip=7pt,after skip=7pt}
+  \newtcolorbox{inriastartblock}[1]{enhanced,breakable,title={#1},
+    colback=inria-2024-gris-bleu!8,colframe=inria-2024-gris-bleu,
+    boxrule=0.8pt,leftrule=7pt,left=11pt,right=11pt,top=9pt,bottom=9pt,
+    before skip=7pt,after skip=7pt}
+  \newtcolorbox{inriafinalblock}[1]{enhanced,breakable,title={#1},
+    colback=inria-2024-vert-tendre!8,colframe=inria-2024-vert-tendre,
+    boxrule=0.8pt,leftrule=7pt,left=11pt,right=11pt,top=9pt,bottom=9pt,
+    before skip=7pt,after skip=7pt}
+  \newtcolorbox{plainblock}[1]{enhanced,breakable,title={#1},
+    colback=white,colframe=white,boxrule=0pt,left=6pt,right=6pt,
+    top=6pt,bottom=6pt,before skip=5pt,after skip=5pt}
+}
+
+\IfFontExistsTF{Inria Sans}{%
+  \setmainfont{Inria Sans}[Scale=MatchLowercase,Kerning=Uppercase]
+  \setsansfont{Inria Sans}[Scale=MatchLowercase,Kerning=Uppercase]
+  \setmathrm[Scale=MatchLowercase]{Inria Sans}
+}{%
+  \setmainfont{TeX Gyre Heros}[Scale=MatchLowercase]
+  \setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]
+  \setmathrm[Scale=MatchLowercase]{TeX Gyre Heros}
+}
+\IfFontExistsTF{Fira Code}{%
+  \setmonofont{Fira Code}[Scale=0.74,Kerning=Uppercase]
+}{%
+  \setmonofont{TeX Gyre Cursor}[Scale=0.74]
+}
+
+\graphicspath{{figures/}}
+\hypersetup{colorlinks=true,urlcolor=inria-2024-gris-bleu}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------------------------------------------------------------------
+% Highlight boxes retained from the supplied document.
+% ---------------------------------------------------------------------
+\newtcolorbox{callout}{%
+  enhanced,sharp corners,colback=inria-2024-rouge!11,width=\linewidth,
+  colframe=inria-2024-rouge,boxrule=0pt,leftrule=7.4pt,
+  left=11pt,right=5pt,top=9pt,bottom=9pt,
+  before skip=11pt,after skip=5pt}
+
+\newtcolorbox{takeaway}{%
+  enhanced,sharp corners,colback=inria-2024-vert-tendre!11,width=\linewidth,
+  colframe=inria-2024-vert-tendre,boxrule=0pt,leftrule=7.4pt,
+  left=11pt,right=5pt,top=9pt,bottom=9pt,
+  before skip=11pt,after skip=5pt}
+
+\newtcolorbox{inform}{%
+  enhanced,sharp corners,colback=inria-2024-gris-bleu!11,width=\linewidth,
+  colframe=inria-2024-gris-bleu,boxrule=0pt,leftrule=7.4pt,
+  left=11pt,right=5pt,top=9pt,bottom=9pt,
+  before skip=11pt,after skip=5pt}
+
+\newtcolorbox{findingblock}[2]{%
+  enhanced,sharp corners,colback=inria-2024-#2!1,width=\linewidth,
+  colframe=inria-2024-#2,boxrule=0.47pt,leftrule=7.4pt,
+  title={#1},detach title,before upper={\textbf{\tcbtitle}\ },
+  coltitle=inria-2024-#2,
+  left=11pt,right=5pt,top=9pt,bottom=9pt,
+  before skip=5pt,after skip=5pt}
+
+% Graceful figure fallback keeps the document compilable before the exported
+% figures are copied beside this source.
+\newcommand{\studyfigure}[2]{%
+  \IfFileExists{figures/#1}{%
+    \par\noindent\makebox[\linewidth][c]{%
+      \includegraphics[width=0.96\linewidth,height=0.2\textheight,keepaspectratio]{figures/#1}}\par%
+  }{%
+    \IfFileExists{outputs/genre_study/figures/#1}{%
+      \par\noindent\makebox[\linewidth][c]{%
+        \includegraphics[width=0.96\linewidth,height=0.13\textheight,keepaspectratio]{outputs/genre_study/figures/#1}}\par%
+    }{%
+      \begin{tcolorbox}[colback=black!3,colframe=black!25]
+        \centering\textbf{Missing figure:} \texttt{#1}\\#2
+      \end{tcolorbox}%
+    }%
+  }%
+}
+
+% Decorative signal illustration. It is intentionally illustrative rather
+% than a plotted observation from the study.
+\newcommand{\decorativewaveform}{%
+  \resizebox{0.96\linewidth}{!}{%
+    \begin{tikzpicture}[x=1cm,y=1cm]
+      \fill[white] (-0.35,-1.8) rectangle (12.9,1.8);
+      \foreach \x in {2,4,6,8,10,12}
+        \draw[inria-2024-gris-bleu!13,line width=0.35pt]
+          (\x,-1.55) -- (\x,1.55);
+      \foreach \y in {-1,-0.5,0.5,1}
+        \draw[inria-2024-gris-bleu!13,line width=0.35pt]
+          (0,\y) -- (12.55,\y);
+      \draw[->,inria-2024-gris-bleu!55,line width=0.55pt]
+        (0,0) -- (12.7,0) node[below left,text=inria-2024-gris-bleu!75,
+          font=\scriptsize] {time};
+      \draw[->,inria-2024-gris-bleu!55,line width=0.55pt]
+        (0,-1.55) -- (0,1.65) node[above right,text=inria-2024-gris-bleu!75,
+          font=\scriptsize] {amplitude};
+      \draw[inria-2024-violet!45,line width=0.8pt,smooth,
+        domain=0:12.5,samples=260,variable=\x]
+        plot ({\x},{0.50*sin(145*\x)+0.22*sin(390*\x)+0.10*sin(720*\x)});
+      \draw[inria-2024-framboise,line width=1.8pt,smooth,
+        domain=0:12.5,samples=260,variable=\x]
+        plot ({\x},{0.72*sin(145*\x)+0.27*sin(390*\x)+0.12*sin(720*\x)});
+    \end{tikzpicture}%
+  }%
+}
+
+\title{Can Sound Signals Reveal Music Genres?}
+\author{Robben Wijanathan}
+\institute[]{Binus University\\
+  \url{https://robn-work.vercel.app/} ---
+  \href{mailto:robben.wijanathan@binus.ac.id}{robben.wijanathan@binus.ac.id}}
+
+% Balanced header: institution at left, centered title, QR placeholder at right.
+\setbeamertemplate{headline}{%
+  \vspace*{0.002\paperheight}%
+  \hbox to \paperwidth{%
+    \hspace*{0.02\paperwidth}%
+    \begin{minipage}[c][0.065\paperheight][c]{0.18\paperwidth}
+      \raggedright
+      \IfFileExists{theme/binus.pdf}{%
+        \includegraphics[width=0.1\paperwidth,height=0.05\paperheight,keepaspectratio]{theme/binus.pdf}%
+      }{%
+        \Large\bfseries BINUS\\UNIVERSITY%
+      }
+    \end{minipage}%
+    \begin{minipage}[c][0.065\paperheight][c]{0.60\paperwidth}
+      \centering
+      {\Huge\bfseries\inserttitle\par}
+      \vspace{0.4ex}
+      {\large\insertauthor\enspace\textbar\enspace Binus University\par}
+    \end{minipage}%
+    \begin{minipage}[c][0.065\paperheight][c]{0.18\paperwidth}
+      \raggedleft
+      \IfFileExists{theme/glance.pdf}{%
+        \includegraphics[width=0.12\paperwidth,height=0.05\paperheight,
+          keepaspectratio]{theme/glance.pdf}%
+      }{%
+        \Large\bfseries GLANCE%
+      }
+    \end{minipage}%
+    \hspace*{0.02\paperwidth}%
+  }%
+  \vspace*{0.001\paperheight}%
+}
+
+\begin{document}
+\begin{frame}[t]{}
+  \begin{columns}[T]
+    \begin{column}{0.01\linewidth}\end{column}
+    \begin{column}{0.98\linewidth}
+
+      % Three short opening prompts.
+      \begin{columns}[T]
+        \begin{column}{0.315\linewidth}
+          \begin{inriablock}{}
+            \large What makes \textbf{Taylor Swift} and \textbf{Slipknot}
+            sound so different?
+          \end{inriablock}
+        \end{column}
+        \begin{column}{0.315\linewidth}
+          \begin{inriablock}{}
+            \large We hear it right away: the beat, brightness, texture, and
+            energy feel different.
+          \end{inriablock}
+        \end{column}
+        \begin{column}{0.315\linewidth}
+          \begin{inriablock}{}
+            \large Can we find some of that difference in the
+            \textbf{sound wave alone}?
+          \end{inriablock}
+        \end{column}
+      \end{columns}
+      
+      \vspace{0.4em}
+
+      % Read down each column, then move to the next.
+      \begin{columns}[T]
+        \begin{column}{0.315\linewidth}
+
+          \begin{inriastartblock}{The idea}
+            Genre is shaped by culture and listening habits. Music also leaves
+            measurable clues in its sound. We asked which clues differ across
+            eight genres, and how well they help a computer guess a new track's
+            genre. The model sees no artist name, lyrics, or album artwork.
+          \end{inriastartblock}
+
+          \begin{inriablock}{What went into the study?}
+            We used 30-second clips from \textbf{FMA Small}. Feature extraction
+            succeeded for \textbf{7,994 tracks}; six unreadable files were logged.
+            \begin{itemize}
+              \item 6,394 tracks for training
+              \item 800 tracks for choosing the model
+              \item 800 untouched tracks for the final test
+            \end{itemize}
+            Artists do not cross these splits, so the final test uses music by
+            artists the model has never seen.
+          \end{inriablock}
+
+          \begin{inriablock}{Turning sound into numbers}
+            Each clip was loaded in mono at 22,050 Hz and described by
+            \textbf{41 signal features}:
+            \begin{itemize}
+              \item \textbf{energy:} RMS amplitude;
+              \item \textbf{brightness and spread:} spectral centroid,
+                bandwidth, rolloff, and flatness;
+              \item \textbf{texture:} zero-crossing rate;
+              \item \textbf{pitch colour:} chroma and 13 MFCCs;
+              \item \textbf{speed:} estimated tempo.
+            \end{itemize}
+            Both averages and variation were kept for changing signals.
+          \end{inriablock}
+
+          \begin{inriablock}{Keeping comparisons fair}
+            Exploration used training data only. We estimated uncertainty with
+            1,000 bootstrap samples that kept each artist's tracks together.
+            Formal comparisons used one track per artist (1,886 artists) and
+            corrected for testing 41 features.
+            \begin{inform}
+              All 41 features differed somewhere across genres after correction
+              ($q<0.05$). Songs still overlap: a group difference does not make
+              every track easy to classify.
+            \end{inform}
+          \end{inriablock}
+
+          \begin{plainblock}{}
+            \centering
+            \studyfigure{01_genre_distributions.png}{Training feature distributions by genre.}
+            \vspace{-0.5ex}
+            \small\textbf{Figure 1.} Five sound measurements across eight genres.
+            Dots are medians; bars are 95\% artist-bootstrap intervals.
+          \end{plainblock}
+
+          \begin{inriablock}{Did the result hold up?}
+            Removing the silent clip and excess repeated training rows gave
+            50.13\% validation accuracy and 0.489 macro F1. Removing exact test
+            repeats left 797 tracks and gave 42.41\% accuracy and 0.422 macro F1.
+            A clean rerun reproduced the model choice, main scores, intervals,
+            and leading patterns.
+          \end{inriablock}
+
+        \end{column}
+
+        \begin{column}{0.315\linewidth}
+
+          \begin{inriablock}{What sounds different?}
+            \begin{findingblock}{Brightness stands out.}{framboise}
+              Hip-Hop's median spectral centroid is \textbf{2,309 Hz}, versus
+              \textbf{1,051 Hz} for Instrumental. The gap is 1,258 Hz
+              (95\% interval: 920--1,414 Hz).
+            \end{findingblock}
+            \begin{findingblock}{Electronic has a wider spectrum.}{violet}
+              Its median bandwidth is \textbf{2,459 Hz}, compared with
+              \textbf{1,440 Hz} for Instrumental.
+            \end{findingblock}
+            \begin{findingblock}{Energy and texture add clues.}{framboise}
+              Hip-Hop has higher median RMS than Instrumental (0.223 vs. 0.110).
+              Rock has higher median ZCR than Folk (0.102 vs. 0.057).
+            \end{findingblock}
+            \begin{takeaway}
+              Tempo overlaps more: Hip-Hop's median estimate is 107.7 BPM;
+              Rock's is 123.0 BPM. Beat tracking can pick half or double time.
+            \end{takeaway}
+          \end{inriablock}
+
+          \begin{inriablock}{Some clues tell the same story}
+            Spectral centroid and rolloff move closely together
+            (Pearson $r=0.972$). Bandwidth and rolloff do too ($r=0.943$).
+            Related features may share information, so no single score tells
+            the whole story.
+          \end{inriablock}
+
+          \begin{inriablock}{Teaching a model to guess}
+            We compared eight options: a majority baseline, three logistic
+            regression settings, two RBF SVM settings, Extra Trees, and
+            histogram gradient boosting. The best validation score came from
+            \textbf{Extra Trees}: macro F1 $=0.500$, just ahead of RBF SVM
+            ($0.498$). It used 300 trees, minimum leaf size 2, and random seed 42.
+          \end{inriablock}
+
+          \begin{plainblock}{}
+            \centering
+            \studyfigure{04_validation_models.png}{Validation comparison of eight models.}
+            \vspace{-0.5ex}
+            \small\textbf{Figure 2.} Each genre counts equally in validation
+            macro F1. The leading models are very close.
+          \end{plainblock}
+
+          \begin{inriablock}{The final test: new artists}
+            The chosen model was evaluated once on 800 tracks, 100 per genre.
+            \begin{takeaway}
+              \centering
+              {\Huge\textbf{42.25\%}}\\[-0.2em]
+              correctly classified --- 338 of 800 tracks
+            \end{takeaway}
+            Test macro F1 was \textbf{0.420}. Random guessing would average
+            12.5\% accuracy on these balanced classes. The artist-bootstrap
+            95\% interval is 34.3\%--50.8\% for accuracy and 0.334--0.454
+            for macro F1.
+          \end{inriablock}
+
+          \begin{plainblock}{}
+            \centering
+            {\large\bfseries\textcolor{inria-2024-gris-bleu}{A signal in motion}}\par
+            \vspace{0.5ex}
+            \decorativewaveform
+            \vspace{-0.4ex}
+            \small Illustrative waveform: amplitude changing over time.
+          \end{plainblock}
+
+        \end{column}
+
+        \begin{column}{0.315\linewidth}
+
+          \begin{plainblock}{}
+            \centering
+            \studyfigure{05_test_confusion.png}{Row-normalized held-out confusion matrix.}
+            \vspace{-0.5ex}
+            \small\textbf{Figure 3.} Hip-Hop is recognized most often (67\%).
+            Experimental (19\%) and Folk (25\%) are hardest. Instrumental is
+            mistaken for Folk in 31 of 100 cases.
+          \end{plainblock}
+
+          \begin{inriablock}{Which sound clues helped most?}
+            We shuffled each feature family 12 times. The larger the drop in
+            validation score, the more this model relied on that family.
+            \begin{center}
+              \begin{tabularx}{0.96\linewidth}{@{}Xr@{}}
+                \toprule
+                \textbf{Feature family} & \textbf{Score drop}\\
+                \midrule
+                MFCCs              & 0.1867\\
+                Spectral shape     & 0.1279\\
+                Chroma             & 0.0851\\
+                RMS energy         & 0.0227\\
+                Zero-crossing rate & 0.0110\\
+                Estimated tempo    & 0.0031\\
+                \bottomrule
+              \end{tabularx}
+            \end{center}
+            \textbf{MFCCs, spectral shape, and chroma helped most.}
+            Chroma mean was the strongest single shuffled feature
+            (score drop $0.0696$).
+          \end{inriablock}
+
+          \begin{plainblock}{}
+            \centering
+            \studyfigure{06_model_importance.png}{Validation permutation importance.}
+            \vspace{-0.5ex}
+            \small\textbf{Figure 4.} Score lost when a feature or family is
+            shuffled. Whiskers show variation across 12 shuffles.
+          \end{plainblock}
+
+          \begin{inriafinalblock}{What should we take away?}
+            \begin{itemize}
+              \item Genres leave measurable clues in brightness, spectral
+                shape, pitch colour, energy, and texture.
+              \item Those clues overlap. Sound summaries alone classified
+                about \textbf{4 in 10} new tracks correctly.
+              \item Future work can add time-based rhythm and song-structure
+                features, while keeping artists separate in evaluation.
+              \item Experimental and Folk deserve a closer look because
+                this model found them hardest to separate.
+            \end{itemize}
+            \begin{callout}
+              Genre is more than a waveform. These patterns are useful,
+              but they are not universal rules about music.
+            \end{callout}
+          \end{inriafinalblock}
+
+          \begin{inriablock}{GitHub Repo \& Appendixes}
+            \begin{columns}[T,onlytextwidth]
+              \begin{column}{0.70\linewidth}
+                \begin{itemize}
+                  \item \href{\repositoryurl}{\textbf{Project repository}}
+                  \item \href{\repositoryurl/blob/main/outputs/genre_study/report.md}
+                    {Full analysis and limitations}
+                  \item \href{\repositoryurl/tree/main/outputs/genre_study}
+                    {Figures, tables, and model results}
+                  \item \href{\repositoryurl/tree/main/src}
+                    {Feature extraction and analysis scripts}
+                \end{itemize}
+              \end{column}
+              \begin{column}{0.27\linewidth}
+                \centering
+                \repositoryqr\\[0.5ex]
+                \small Scan to open the repository
+              \end{column}
+            \end{columns}
+          \end{inriablock}
+
+        \end{column}
+      \end{columns}
+    \end{column}
+    \begin{column}{0.01\linewidth}\end{column}
+  \end{columns}
+\end{frame}
+\end{document}

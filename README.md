@@ -91,3 +91,20 @@ training/validation, without optimizing against this test result.
 
 To change chart styling only, rerun `python src/render_genre_study.py`; it reads
 saved results without fitting models. Reruns overwrite the study's outputs.
+
+## A3 infographic
+
+The final A3 portrait PDF is `outputs/genre_study/Signals of Genres - INFOGRAFIS.pdf`.
+Its exact copy, figure captions, sources and placement guide are in
+`outputs/genre_study/infographic_blueprint.md`. The graphic uses saved training,
+validation and test results; it does not retrain or select a model.
+
+After the study scripts above, reproduce it with:
+
+```powershell
+python src/build_infographic.py
+```
+
+`requirements-study.txt` includes ReportLab for this step. If your current
+Python environment is missing it, run the dependency installation command
+above first.

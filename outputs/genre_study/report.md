@@ -115,7 +115,7 @@ Selection uses validation macro F1, giving every genre equal weight. No test sco
 
 
 
-**Selected model: Extra Trees.** Test accuracy: **42.2%** (95% artist-bootstrap interval **34.3%–50.8%**). Test macro F1: **0.420** (95% interval **0.334–0.454**). These intervals resample the 202 test artists 1,000 times, keep fixed predictions, and do not include training/model-selection uncertainty. Test support is exactly 100 clips per genre; accuracy therefore equals macro recall (balanced accuracy).
+**Selected model: Extra Trees.** Test accuracy: **42.25%** (95% artist-bootstrap interval **34.3%–50.8%**). Test macro F1: **0.420** (95% interval **0.334–0.454**). These intervals resample the 202 test artists 1,000 times, keep fixed predictions, and do not include training/model-selection uncertainty. Test support is exactly 100 clips per genre; accuracy therefore equals macro recall (balanced accuracy).
 
 Validation macro F1 (0.500) exceeds test macro F1 (0.420) by 0.079. This generalization gap is a limitation, not a reason to select another model after seeing the test results. Different held-out artist populations and selection variability may contribute; this study cannot attribute the gap to a specific cause.
 
@@ -213,11 +213,47 @@ Fixed C=1 standardized logistic-regression baselines, trained separately with ea
 
 
 
+## Conclusion and recommendations
+
+
+
+The eight FMA Small genres differ in measurable signal summaries, especially timbral and spectral features. Individual feature distributions still overlap substantially. The selected signal-only classifier performs above the 12.5% uniform-guessing accuracy reference on the balanced test set, while its 42.25% accuracy and validation-to-test drop show that the current summaries leave much of genre identity unresolved. This is an observational result for this dataset and split.
+
+- Retain several complementary signal families when building a simple classifier. The selected model's validation permutation tests show its greatest dependence on MFCCs, spectral-shape features and pooled chroma; compare any smaller feature set on validation before claiming it is sufficient.
+
+- Examine the saved per-genre errors, especially Experimental (19% recall) and Folk (25% recall), to guide analysis of where short summary statistics struggle. Visual or listening review of specific clips would be an exploratory follow-up, not evidence of why every error occurred.
+
+- If extending the project, evaluate temporal or rhythm-aware descriptors using artist-disjoint training and validation. Since the current test set has already been used, use a genuinely fresh held-out set for an unbiased final estimate after further model changes.
+
+- Present the classifier as an exploratory aid for these eight labels. Its predictions should not be framed as definitive genre judgments, particularly for overlapping and weakly recalled classes.
+
+
+
+## Ready-to-use figure captions
+
+
+
+- **01 Genre distributions:** Training-track distributions of centroid, bandwidth, RMS, ZCR and estimated tempo for eight FMA Small genres. Dots show medians; bars show 95% intervals from whole-artist bootstrap resampling. Non-tempo axes stop at the pooled 99.5th percentile for display only.
+
+- **02 Signal correlations:** Spearman correlations among selected training-set signal summaries. Centroid, bandwidth and rolloff are strongly related; correlation does not show causation or interchangeable musical meaning.
+
+- **03 MFCC fingerprints:** Genre medians of thirteen standardized MFCC means in the training set. These coefficients summarize spectral shape and are not individual notes or pitches.
+
+- **04 Validation models:** Macro F1 of eight prespecified models on 800 validation clips. Extra Trees narrowly ranks first; test results did not guide model selection.
+
+- **05 Test confusion:** Row-normalized predictions for 800 artist-disjoint test clips, 100 per genre. Each diagonal cell is the fraction of that actual genre predicted correctly.
+
+- **06 Model importance:** Validation macro-F1 drop after shuffling an individual feature or a whole feature family of the selected model. Bars show means across 12 shuffles; whiskers are shuffle standard deviations, not confidence intervals.
+
+- **07 Artist-level effects:** Largest Kruskal-Wallis rank effects from one reproducibly chosen training track per artist. All 41 tests receive Benjamini-Hochberg correction; effects describe association, not model accuracy.
+
+
+
 ## Deliverables and reproduction
 
 
 
-Run `python src/analyze_genres.py`, then `python src/render_genre_study.py` from the project root. Dependencies: `python -m pip install -r requirements-study.txt`. Rendering can be rerun independently without fitting or reopening the test set for model selection. Outputs are replaced on rerun.
+Run `python src/analyze_genres.py`, then `python src/render_genre_study.py`, then `python src/build_infographic.py` from the project root. Dependencies: `python -m pip install -r requirements-study.txt`. Rendering can be rerun independently without fitting or reopening the test set for model selection. Outputs are replaced on rerun.
 
 - `signals_of_genres_poster_A2.pdf`: vector A2 landscape poster; PNG preview alongside it.
 
@@ -228,6 +264,8 @@ Run `python src/analyze_genres.py`, then `python src/render_genre_study.py` from
 - `results.json` and CSV tables: machine-readable metrics, tests, summaries, predictions and feature importance.
 
 - `genre_classifier.joblib`: fitted model, input feature order and labels. Use the matching scikit-learn version recorded in results.json; load only trusted joblib files.
+
+- `Signals of Genres - INFOGRAFIS.pdf` and `infographic_blueprint.md`: A3 portrait infographic with exact copy, sources, captions and placement plan, generated from saved results.
 
 Input SHA-256: `b92c0a0ae49bae648769340d4b441f9f8ce0797cd1c66c92bf781aae263180fa`. Versions: `{'python': '3.14.5', 'numpy': '2.4.4', 'pandas': '3.0.3', 'scipy': '1.17.1', 'sklearn': '1.9.0'}`.
 
