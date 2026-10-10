@@ -1,0 +1,14 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {FileBlob,PresentationFile} from 'file:///C:/Users/Robben%27s%20Laptop/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs';
+const here=path.dirname(fileURLToPath(import.meta.url));
+const root=path.resolve(here,'..','..');
+const input=path.join(root,'presentation','Statistically What Makes Music Genres Different - GLANCE 2026 Final.pptx');
+const deck=await PresentationFile.importPptx(await FileBlob.load(input));
+const s=deck.slides.items[6];
+const png=await deck.export({slide:s,format:'png',scale:1});
+await fs.writeFile(path.join(here,'user-slide7.png'),new Uint8Array(await png.arrayBuffer()));
+const snap=await deck.inspect({kind:'slide,textbox,table,notes',range:{start:7,end:7},maxChars:40000});
+await fs.writeFile(path.join(here,'user-slide7.ndjson'),snap.ndjson??'','utf8');
+console.log(JSON.stringify({slides:deck.slides.items.length,visible:deck.slides.items.filter(x=>!x.hidden).length,slide7:{shapes:s.shapes.items.length,images:s.images.items.length,tables:s.tables?.items?.length??0,notes:s.speakerNotes.text,items:s.shapes.items.map(x=>({id:x.id,text:String(x.text??''),position:x.position})).filter(x=>x.text&&x.text!=='[object Object]')}}));

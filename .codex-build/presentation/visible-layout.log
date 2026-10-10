@@ -1,0 +1,41 @@
+{
+  "finding_count": 0,
+  "findings": [],
+  "font_policy": {
+    "checked_text_script_count": 234,
+    "native_font_rendering_verified": false,
+    "observed_font_families": [
+      "Chakra Petch Medium",
+      "Fira Code"
+    ],
+    "observed_font_use_counts": {
+      "Chakra Petch Medium": 143,
+      "Fira Code": 91
+    },
+    "passed": true,
+    "performed": true
+  },
+  "slide_count": 17,
+  "slide_size_in": [
+    10.0,
+    5.625
+  ],
+  "warning_count": 1,
+  "warnings": [
+    {
+      "available_bottom_in": 4.9167,
+      "columns": 3,
+      "declared_bottom_in": 4.5621,
+      "estimated_native_bottom_in": 5.5857,
+      "footer_object_ids": [
+        "1081",
+        "1082"
+      ],
+      "kind": "native_table_overflow",
+      "overflow_in": 0.669,
+      "rows": 6,
+      "slide": 16,
+      "table_id": "1061"
+    }
+  ]
+}

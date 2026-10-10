@@ -1,0 +1,9 @@
+file:///C:/Users/Robben's%20Laptop/.codex/plugins/cache/openai-primary-runtime/presentations/26.1007.11041/skills/presentations/container_tools/artifact_tool_utils.mjs:847
+    throw new Error("Unexpected presentation validator filenames");
+          ^
+
+Error: Unexpected presentation validator filenames
+    at finalizePresentation (file:///C:/Users/Robben's%20Laptop/.codex/plugins/cache/openai-primary-runtime/presentations/26.1007.11041/skills/presentations/container_tools/artifact_tool_utils.mjs:847:11)
+    at async file:///C:/Users/Robben's%20Laptop/OneDrive/Documents/Personal%20Projects/signals-of-genres/.codex-build/presentation/finalize-refined.mjs:20:14
+
+Node.js v24.19.0
