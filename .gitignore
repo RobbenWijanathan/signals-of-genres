@@ -1,5 +1,58 @@
-.vscode/
+# Local datasets (download separately; see the project documentation)
 dataset/
+
+# Python environments and package/build artifacts
 .venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Python caches, test output, and coverage
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter-generated state
+.ipynb_checkpoints/
+
+# Codex and other generated workspaces
+.codex-build/
+.codex-tmp/
+
+# Temporary, inspection, debug, and log artifacts
+tmp/
+temp/
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+*.inspect.ndjson
+
+# LaTeX intermediate files
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# Editor and operating-system metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini
