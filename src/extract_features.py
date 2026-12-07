@@ -1,3 +1,5 @@
+"""Extract 41 audio features from all available tracks in the local audit."""
+
 from pathlib import Path
 
 import librosa
@@ -9,8 +11,7 @@ from tqdm import tqdm
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 AUDIT_CSV = PROJECT_DIR / "outputs" / "dataset_audit.csv"
 OUTPUT_CSV = PROJECT_DIR / "outputs" / "features.csv"
-
-SAMPLE_PER_GENRE = 5
+ERROR_CSV = PROJECT_DIR / "outputs" / "extraction_errors.csv"
 
 
 def add_stats(output, name, values):
@@ -85,14 +86,12 @@ def extract_features(audio_path):
 audit = pd.read_csv(AUDIT_CSV)
 audit = audit[audit["exists"]].copy()
 
-sample = audit.copy()
-
 rows = []
 errors = []
 
 for row in tqdm(
-    sample.itertuples(index=False),
-    total=len(sample),
+    audit.itertuples(index=False),
+    total=len(audit),
     desc="Extracting features",
 ):
     try:
@@ -126,6 +125,8 @@ print(features_df["genre"].value_counts())
 
 if errors:
     pd.DataFrame(errors).to_csv(
-        PROJECT_DIR / "outputs" / "extraction_errors.csv",
+        ERROR_CSV,
         index=False,
     )
+else:
+    ERROR_CSV.unlink(missing_ok=True)
